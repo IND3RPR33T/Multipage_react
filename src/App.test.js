@@ -1,8 +1,20 @@
+import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+describe('App Component', () => {
+  test('renders Navbar', () => {
+    render(<App />);
+    expect(screen.getByTestId('navbar')).toBeInTheDocument();
+  });
+
+  test('renders Footer', () => {
+    render(<App />);
+    expect(screen.getByTestId('footer')).toBeInTheDocument();
+  });
+
+  test('renders Home page by default', () => {
+    render(<App />);
+    expect(screen.getByTestId('home-page')).toBeInTheDocument();
+  });
 });
